@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Student Registration</title>
+</head>
+<body>
+<h2>Register Student</h2>
+<form th:action="@{/register}" th:object="${student}" method="post">
+    <label>Name:</label>
+    <input type="text" th:field="*{name}" required /><br/><br/>
+    
+    <label>Caste:</label>
+    <input type="text" th:field="*{caste}" required /><br/><br/>
+    
+    <label>Age:</label>
+    <input type="number" th:field="*{age}" required min="1" max="100"/><br/><br/>
+    
+    <label>Income (in LPA):</label>
+    <input type="number" step="0.01" th:field="*{income}" required min="0"/><br/><br/>
+    
+    <label>Differently Abled:</label>
+    <select th:field="*{differentlyAbled}">
+        <option value="No">No</option>
+        <option value="Yes">Yes</option>
+    </select><br/><br/>
+    
+    <label>Occupation:</label>
+    <input type="text" th:field="*{occupation}" required /><br/><br/>
+    
+    <label>Mobile:</label>
+    <input type="text" th:field="*{mobile}" required pattern="[0-9]{10}" /><br/><br/>
+    
+    <label>Email:</label>
+    <input type="email" th:field="*{email}" required /><br/><br/>
+    
+    <label>Address:</label><br/>
+    <textarea th:field="*{address}" rows="3" cols="30" required></textarea><br/><br/>
+    
+    <button type="submit">Register & Get Recommendations</button>
+</form>
+</body>
+</html>

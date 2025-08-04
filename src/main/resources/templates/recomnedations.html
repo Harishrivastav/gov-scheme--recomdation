@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Recommended Schemes</title>
+</head>
+<body>
+<h2>Recommended Government Schemes for <span th:text="${studentName}">Student</span></h2>
+
+<div th:if="${#lists.isEmpty(schemes)}">
+    <p>No schemes found matching your profile.</p>
+</div>
+
+<table th:if="${!#lists.isEmpty(schemes)}" border="1" cellpadding="5" cellspacing="0">
+    <thead>
+    <tr>
+        <th>Scheme Name</th>
+        <th>Gender</th>
+        <th>Age Range</th>
+        <th>Residence</th>
+        <th>Benefit Type</th>
+        <th>Occupation</th>
+        <th>Differently Abled</th>
+        <th>Caste</th>
+        <th>Income</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="scheme : ${schemes}">
+        <td th:text="${scheme.schemeName}"></td>
+        <td th:text="${scheme.gender}"></td>
+        <td th:text="${scheme.ageRange}"></td>
+        <td th:text="${scheme.residence}"></td>
+        <td th:text="${scheme.benefitType}"></td>
+        <td th:text="${scheme.occupation}"></td>
+        <td th:text="${scheme.differently}"></td>
+        <td th:text="${scheme.caste}"></td>
+        <td th:text="${scheme.income}"></td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>
